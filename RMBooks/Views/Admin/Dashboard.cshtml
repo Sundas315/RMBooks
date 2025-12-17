@@ -1,0 +1,1361 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - RMBookStore</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles - PINK-PURPLE THEME */
+        :root {
+            --pink: #ff6b8b;
+            --light-pink: #ff8fab;
+            --purple: #9d4edd;
+            --dark-purple: #7b2cbf;
+            --light-purple: #c77dff;
+            --gradient-primary: linear-gradient(135deg, #ff6b8b 0%, #9d4edd 100%);
+            --gradient-secondary: linear-gradient(135deg, #ff8fab 0%, #c77dff 100%);
+            --gradient-light: linear-gradient(135deg, #ffe5ec 0%, #f8f2ff 100%);
+            --gradient-dark: linear-gradient(135deg, #7b2cbf 0%, #4a1d66 100%);
+            --accent-gold: #ffd166;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --shadow-color: rgba(157, 78, 221, 0.2);
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+            /* Animated Gradient Background with Shimmer Effect */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(45deg, rgba(255, 107, 139, 0.03) 0%, rgba(157, 78, 221, 0.03) 50%, rgba(199, 125, 255, 0.03) 100%);
+                z-index: -2;
+                animation: gradientShift 15s ease infinite;
+                background-size: 400% 400%;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.1), transparent );
+                animation: shimmer 3s infinite;
+                z-index: -1;
+            }
+
+        @@keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @@keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @@keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(157, 78, 221, 0.5);
+            }
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Layout */
+        .container-fluid {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles - PINK-PURPLE GRADIENT */
+        .sidebar {
+            width: 280px;
+            background: var(--gradient-dark);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 3px 0 25px rgba(157, 78, 221, 0.3);
+            border-right: 5px solid var(--pink);
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 10px;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .admin-profile {
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+            object-fit: cover;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+            .profile-img:hover {
+                border-color: var(--accent-gold);
+                transform: scale(1.05);
+            }
+
+        .admin-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .admin-role {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-header h2 {
+            font-size: 22px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+            .sidebar-header h2 i {
+                color: var(--accent-gold);
+                filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            }
+
+        /* Sidebar Menu */
+        .sidebar-menu {
+            padding: 25px 0;
+        }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                padding: 16px 25px;
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                border-left: 4px solid transparent;
+                margin: 5px 15px;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+            }
+
+                .sidebar-menu a::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+                    transition: left 0.5s ease;
+                }
+
+                .sidebar-menu a:hover::before {
+                    left: 100%;
+                }
+
+                .sidebar-menu a:hover {
+                    background: rgba(255, 255, 255, 0.15);
+                    border-left-color: var(--accent-gold);
+                    color: var(--white);
+                    transform: translateX(10px);
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                }
+
+                .sidebar-menu a.active {
+                    background: var(--gradient-primary);
+                    border-left-color: var(--accent-gold);
+                    color: var(--white);
+                    font-weight: 600;
+                    animation: glow 2s infinite;
+                }
+
+                .sidebar-menu a i {
+                    width: 25px;
+                    font-size: 18px;
+                    margin-right: 15px;
+                    transition: all 0.3s ease;
+                }
+
+                .sidebar-menu a:hover i {
+                    transform: scale(1.2);
+                    color: var(--accent-gold);
+                }
+
+                .sidebar-menu a span {
+                    font-size: 15px;
+                }
+
+        /* Logout Button Fixed at Bottom */
+        .sidebar-footer {
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.15);
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            text-decoration: none;
+            text-align: center;
+            gap: 12px;
+            font-size: 15px;
+            box-shadow: 0 5px 20px rgba(255, 107, 139, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .logout-btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .logout-btn:hover::before {
+                left: 100%;
+            }
+
+            .logout-btn:hover {
+                background: var(--gradient-secondary);
+                transform: translateY(-3px);
+                color: var(--white);
+                text-decoration: none;
+                box-shadow: 0 8px 25px rgba(255, 107, 139, 0.4);
+            }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* Topbar Styles */
+        .topbar {
+            background: var(--white);
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 35px rgba(157, 78, 221, 0.15);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .topbar::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: var(--gradient-primary);
+            }
+
+        .topbar-title h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .topbar-title p {
+            color: var(--text-light);
+            margin: 8px 0 0 0;
+            font-size: 15px;
+        }
+
+        .topbar-search {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+
+        .search-box {
+            position: relative;
+            background: var(--gradient-light);
+            border-radius: 15px;
+            padding: 12px 25px;
+            border: 3px solid rgba(255, 107, 139, 0.2);
+            transition: all 0.3s ease;
+        }
+
+            .search-box:hover {
+                border-color: var(--pink);
+                box-shadow: 0 0 0 4px rgba(255, 107, 139, 0.1);
+                transform: translateY(-2px);
+            }
+
+            .search-box i {
+                color: var(--purple);
+                margin-right: 15px;
+                font-size: 1.2rem;
+            }
+
+            .search-box input {
+                border: none;
+                background: transparent;
+                width: calc(100% - 40px);
+                font-size: 15px;
+                outline: none;
+                color: var(--text-dark);
+            }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-btn {
+            background: var(--gradient-light);
+            border: 3px solid rgba(255, 107, 139, 0.2);
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--purple);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+            .notification-btn:hover {
+                background: var(--gradient-primary);
+                color: var(--white);
+                border-color: var(--pink);
+                transform: translateY(-5px) scale(1.1);
+                box-shadow: 0 10px 25px var(--shadow-color);
+            }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid var(--white);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .topbar-profile-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            border: 3px solid var(--pink);
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+            .topbar-profile-img:hover {
+                transform: scale(1.15) rotate(5deg);
+                border-color: var(--accent-gold);
+                box-shadow: 0 10px 25px var(--shadow-color);
+            }
+
+        /* Dashboard Cards - PINK-PURPLE THEME */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 15px 35px rgba(157, 78, 221, 0.15);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .dashboard-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 8px;
+                height: 100%;
+                background: var(--gradient-primary);
+            }
+
+            .dashboard-card:hover {
+                transform: translateY(-15px) scale(1.02);
+                box-shadow: 0 25px 50px rgba(157, 78, 221, 0.25);
+                border-color: var(--light-pink);
+            }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--white);
+            flex-shrink: 0;
+            background: var(--gradient-primary);
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            animation: glow 2s infinite;
+        }
+
+        .card-content h3 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-dark);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-content p {
+            color: var(--text-light);
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .card-trend {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .trend-up {
+            background: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+        }
+
+        .trend-down {
+            background: rgba(231, 76, 60, 0.15);
+            color: #c0392b;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(157, 78, 221, 0.15);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            animation: fadeIn 0.6s ease;
+        }
+
+            .charts-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: var(--gradient-primary);
+                border-radius: 20px 20px 0 0;
+            }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+            .section-header h2 {
+                font-size: 24px;
+                font-weight: 600;
+                color: var(--text-dark);
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-family: 'Playfair Display', serif;
+            }
+
+                .section-header h2 i {
+                    color: var(--purple);
+                    font-size: 1.5rem;
+                }
+
+        .chart-placeholder {
+            background: var(--gradient-light);
+            border: 3px dashed rgba(157, 78, 221, 0.3);
+            border-radius: 15px;
+            padding: 70px 40px;
+            text-align: center;
+            color: var(--purple);
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-weight: 500;
+        }
+
+            .chart-placeholder i {
+                color: var(--purple);
+                font-size: 2.5rem;
+            }
+
+        /* Recent Orders Section */
+        .recent-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(157, 78, 221, 0.15);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            animation: fadeIn 0.7s ease;
+        }
+
+            .recent-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: var(--gradient-primary);
+                border-radius: 20px 20px 0 0;
+            }
+
+        .view-all {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box, var(--gradient-primary) border-box;
+        }
+
+            .view-all:hover {
+                color: var(--white);
+                background: var(--gradient-primary);
+                transform: translateX(5px);
+                box-shadow: 0 8px 20px var(--shadow-color);
+            }
+
+        .recent-orders {
+            margin-top: 25px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid rgba(255, 107, 139, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+            .order-item:hover {
+                background: var(--gradient-light);
+                border-radius: 15px;
+                transform: translateX(10px);
+                border-bottom-color: transparent;
+                box-shadow: 0 10px 25px rgba(157, 78, 221, 0.15);
+            }
+
+            .order-item:last-child {
+                border-bottom: none;
+            }
+
+        .order-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+
+        .order-details {
+            flex: 1;
+        }
+
+        .order-customer {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .order-id {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .order-amount {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 20px;
+            margin: 0 30px;
+            min-width: 120px;
+            text-align: right;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .order-status {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: 120px;
+            text-align: center;
+            border: 3px solid;
+        }
+
+        .status-pending {
+            background: rgba(243, 156, 18, 0.15);
+            color: #d35400;
+            border-color: rgba(243, 156, 18, 0.3);
+        }
+
+        .status-completed {
+            background: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+
+        .status-cancelled {
+            background: rgba(231, 76, 60, 0.15);
+            color: #c0392b;
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+            .empty-state i {
+                font-size: 3.5rem;
+                color: var(--purple);
+                opacity: 0.5;
+                margin-bottom: 20px;
+            }
+
+            .empty-state p {
+                font-size: 17px;
+                margin-bottom: 25px;
+            }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 15px 30px var(--shadow-color);
+                background: var(--gradient-secondary);
+                color: white;
+            }
+
+        /* Quick Stats Cards */
+        .row {
+            margin: 0 -15px;
+        }
+
+        .col-md-6 {
+            padding: 15px;
+        }
+
+        /* Form Select */
+        .form-select {
+            border: 3px solid rgba(255, 107, 139, 0.2);
+            border-radius: 15px;
+            padding: 12px 20px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+            .form-select:focus {
+                border-color: var(--pink);
+                box-shadow: 0 0 0 4px rgba(255, 107, 139, 0.1);
+                transform: translateY(-2px);
+            }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            z-index: 1100;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .mobile-menu-toggle:hover {
+                transform: scale(1.1);
+                box-shadow: 0 15px 30px rgba(157, 78, 221, 0.4);
+            }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gradient-light);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--gradient-secondary);
+            }
+
+        /* Responsive Design */
+        @@media (max-width: 1200px) {
+            .sidebar {
+                width: 250px;
+            }
+
+            .main-content {
+                margin-left: 250px;
+            }
+        }
+
+        @@media (max-width: 992px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .topbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .topbar-search {
+                margin: 15px 0;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .topbar-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+                .sidebar.active {
+                    transform: translateX(0);
+                }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 25px;
+            }
+
+            .order-amount {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .order-status {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .card-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+
+            .card-content h3 {
+                font-size: 32px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .dashboard-card, .charts-section, .recent-section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+            .dashboard-card:nth-child(2) {
+                animation-delay: 0.1s;
+            }
+
+            .dashboard-card:nth-child(3) {
+                animation-delay: 0.2s;
+            }
+
+            .dashboard-card:nth-child(4) {
+                animation-delay: 0.3s;
+            }
+
+        .charts-section {
+            animation-delay: 0.4s;
+        }
+
+        .recent-section {
+            animation-delay: 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="container-fluid">
+        <!-- Sidebar with Logout Fixed at Bottom -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <div class="admin-profile">
+                        @{
+                            var adminImage = Context.Session.GetString("admin_image");
+                            var adminName = Context.Session.GetString("admin_name") ?? "Admin";
+                        }
+
+                        <img src="@(string.IsNullOrEmpty(adminImage) ? "https://ui-avatars.com/api/?name=" + adminName + "&background=8e44ad&color=fff&size=128" : "/images/admin/" + adminImage)"
+                             alt="Admin Profile"
+                             class="profile-img"
+                             onerror="this.src='https://ui-avatars.com/api/?name=@adminName&background=8e44ad&color=fff&size=128'" />
+                        <div class="admin-name">@adminName</div>
+                        <div class="admin-role">Administrator</div>
+                    </div>
+                    <h2><i class="fas fa-crown"></i> Admin Panel</h2>
+                </div>
+
+                <!-- All Menu Items -->
+                <div class="sidebar-menu">
+                    <a href="/Admin/Dashboard" class="active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/Admin/AddBook">
+                        <i class="fas fa-book-medical"></i>
+                        <span>Add Book</span>
+                    </a>
+                    <a href="/Admin/BookList">
+                        <i class="fas fa-book-open"></i>
+                        <span>Book List</span>
+                    </a>
+                    <a href="/Admin/AddCategory">
+                        <i class="fas fa-tag"></i>
+                        <span>Add Category</span>
+                    </a>
+                    <a href="/Admin/CategoryList">
+                        <i class="fas fa-tags"></i>
+                        <span>Category List</span>
+                    </a>
+                    <a href="/Admin/Customers">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                    <a href="/Admin/Orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Orders</span>
+                    </a>
+                    <a href="/Admin/Settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Logout Button FIXED at Bottom -->
+            <div class="sidebar-footer">
+                <a href="/Admin/Logout" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back, @Context.Session.GetString("admin_name")! Here's what's happening today.</p>
+                </div>
+
+                <div class="topbar-search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search books, customers, orders..." id="searchInput">
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="topbar-profile">
+                        <img src="@(string.IsNullOrEmpty(adminImage) ? "https://ui-avatars.com/api/?name=" + adminName + "&background=8e44ad&color=fff&size=64" : "/images/admin/" + adminImage)"
+                             alt="Admin"
+                             class="topbar-profile-img"
+                             onerror="this.src='https://ui-avatars.com/api/?name=@adminName&background=8e44ad&color=fff&size=64'"
+                             onclick="location.href='/Admin/Settings'" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-cards">
+                <div class="dashboard-card card-1">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>@(ViewBag.TotalBooks ?? "1,234")</h3>
+                        <p>Total Books</p>
+                        <span class="card-trend trend-up">+12% this month</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-card card-2">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>@(ViewBag.TotalCustomers ?? "456")</h3>
+                        <p>Registered Customers</p>
+                        <span class="card-trend trend-up">+8% this month</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-card card-3">
+                    <div class="card-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>@(ViewBag.TotalCategories ?? "28")</h3>
+                        <p>Book Categories</p>
+                        <span class="card-trend trend-up">+2 this month</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-card card-4">
+                    <div class="card-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>@(ViewBag.TotalOrders ?? "789")</h3>
+                        <p>Total Orders</p>
+                        <span class="card-trend trend-up">+15% this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Sales Overview</h2>
+                    <select class="form-select" style="width: auto; max-width: 200px;" id="chartPeriod">
+                        <option>Last 7 days</option>
+                        <option>Last 30 days</option>
+                        <option selected>Last 90 days</option>
+                        <option>This Year</option>
+                    </select>
+                </div>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Sales chart will appear here with integration</span>
+                </div>
+            </div>
+
+            <!-- Recent Orders Section -->
+            <div class="recent-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clock"></i> Recent Orders</h2>
+                    <a href="/Admin/Orders" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="recent-orders">
+                    @if (ViewBag.RecentOrders != null && ViewBag.RecentOrders.Count > 0)
+                    {
+                        foreach (var order in ViewBag.RecentOrders)
+                        {
+                            <div class="order-item">
+                                <div class="order-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="order-details">
+                                    <div class="order-customer">@order.CustomerName</div>
+                                    <div class="order-id">Order #@order.OrderId • @order.CreatedAt.ToString("MMM dd, yyyy")</div>
+                                </div>
+                                <div class="order-amount">$@order.TotalAmount.ToString("N2")</div>
+                                <div class="order-status status-@(order.Status.ToLower())">@order.Status</div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>No recent orders found</p>
+                            <a href="/Admin/Orders" class="btn btn-primary mt-3">View All Orders</a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>$@((ViewBag.TotalRevenue ?? 12567.89).ToString("N2"))</h3>
+                            <p>Total Revenue</p>
+                            <span class="card-trend trend-up">+18% this month</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>@((ViewBag.AvgOrderValue ?? 45.67).ToString("N2"))</h3>
+                            <p>Average Order Value</p>
+                            <span class="card-trend trend-up">+5% this month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (event) => {
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+
+        // Notification Button
+        document.getElementById('notificationBtn').addEventListener('click', function() {
+            alert('You have 3 new notifications!');
+            this.querySelector('.notification-badge').style.display = 'none';
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    window.location.href = `/Admin/BookList?search=${encodeURIComponent(query)}`;
+                }
+            }
+        });
+
+        // Chart period change
+        document.getElementById('chartPeriod').addEventListener('change', function() {
+            const placeholder = document.querySelector('.chart-placeholder');
+            placeholder.innerHTML = `
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Loading ${this.value} data...</span>
+            `;
+
+            setTimeout(() => {
+                placeholder.innerHTML = `
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Sales data for ${this.value} loaded</span>
+                `;
+            }, 1500);
+        });
+
+        // Add active class to current page in sidebar
+        const currentPath = window.location.pathname;
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+
+        sidebarLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        // Hover effect for dashboard cards
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Ripple effect for buttons
+        document.querySelectorAll('.btn-primary, .logout-btn, .view-all').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('span');
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add ripple effect CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                pointer-events: none;
+            }
+
+            @@keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+
+            .btn-primary, .logout-btn, .view-all {
+                position: relative;
+                overflow: hidden;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

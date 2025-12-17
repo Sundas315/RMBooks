@@ -1,0 +1,226 @@
+﻿@model RMBooks.Models.Admin
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #8e44ad;
+        }
+
+        h1 {
+            color: #8e44ad;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background-color: #8e44ad;
+            border-color: #8e44ad;
+        }
+
+            .btn-primary:hover {
+                background-color: #732d91;
+                border-color: #732d91;
+            }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #8e44ad;
+            margin-bottom: 15px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            color: #8e44ad;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .form-control:focus {
+            border-color: #8e44ad;
+            box-shadow: 0 0 0 0.25rem rgba(142, 68, 173, 0.25);
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+            }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1><i class="bi bi-gear-fill"></i> Admin Settings</h1>
+            <a href="/Admin/Dashboard" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="profile-section">
+            <img src="@(string.IsNullOrEmpty(Model?.admin_image) ? "https://ui-avatars.com/api/?name=" + Model?.admin_name + "&background=8e44ad&color=fff&size=150" : "/images/admin/" + Model?.admin_image)"
+                 alt="Admin Profile"
+                 class="profile-img"
+                 onerror="this.src='https://ui-avatars.com/api/?name=@Model?.admin_name&background=8e44ad&color=fff&size=150'" />
+            <h3>@Model?.admin_name</h3>
+            <p class="text-muted">Administrator</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">Personal Information</div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Admin Name</label>
+                    <input type="text" class="form-control" value="@Model?.admin_name" readonly />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" value="@Model?.admin_email" readonly />
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">Update Profile Picture</div>
+            <form method="post" action="/Admin/UpdateProfile" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label>Upload New Profile Picture</label>
+                    <input type="file" name="adminImage" class="form-control" accept="images/*" />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-upload"></i> Upload Image
+                </button>
+            </form>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">Change Password</div>
+            <form method="post" action="/Admin/ChangePassword">
+                <div class="mb-3">
+                    <label>Current Password</label>
+                    <input type="password" name="currentPassword" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>New Password</label>
+                    <input type="password" name="newPassword" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Confirm New Password</label>
+                    <input type="password" name="confirmPassword" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-key-fill"></i> Change Password
+                </button>
+            </form>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">System Information</div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Last Login</label>
+                    <input type="text" class="form-control" value="@DateTime.Now.ToString("dd MMM yyyy HH:mm")" readonly />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Session Status</label>
+                    <input type="text" class="form-control" value="Active" readonly />
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/Admin/Logout" class="btn btn-danger">
+                <i class="bi bi-power"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                bootstrap.Alert.getInstance(alert)?.close();
+            });
+        }, 5000);
+
+        // Image preview
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.querySelector('.profile-img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

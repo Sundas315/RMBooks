@@ -1,0 +1,797 @@
+﻿@model IEnumerable<RMBooks.Models.Category>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category List - RMBookStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles - PINK-PURPLE THEME */
+        :root {
+            --pink: #ff6b8b;
+            --light-pink: #ff8fab;
+            --purple: #9d4edd;
+            --dark-purple: #7b2cbf;
+            --light-purple: #c77dff;
+            --gradient-primary: linear-gradient(135deg, #ff6b8b 0%, #9d4edd 100%);
+            --gradient-secondary: linear-gradient(135deg, #ff8fab 0%, #c77dff 100%);
+            --gradient-light: linear-gradient(135deg, #ffe5ec 0%, #f8f2ff 100%);
+            --gradient-dark: linear-gradient(135deg, #7b2cbf 0%, #4a1d66 100%);
+            --accent-gold: #ffd166;
+            --shadow-color: rgba(157, 78, 221, 0.2);
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+            /* Animated Gradient Background */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(45deg, rgba(255, 107, 139, 0.03) 0%, rgba(157, 78, 221, 0.03) 50%, rgba(199, 125, 255, 0.03) 100%);
+                z-index: -2;
+                animation: gradientShift 15s ease infinite;
+                background-size: 400% 400%;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.1), transparent );
+                animation: shimmer 3s infinite;
+                z-index: -1;
+            }
+
+        @@keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @@keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(157, 78, 221, 0.5);
+            }
+        }
+
+        /* Navigation Header */
+        .nav-header {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 35px rgba(157, 78, 221, 0.15);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+        }
+
+            .nav-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: var(--gradient-primary);
+                border-radius: 20px 20px 0 0;
+            }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .header-title h1 {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin: 0;
+                font-family: 'Playfair Display', serif;
+                background: var(--gradient-primary);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .header-title i {
+                font-size: 2rem;
+                color: var(--purple);
+                background: var(--gradient-light);
+                padding: 15px;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(157, 78, 221, 0.2);
+            }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+            .btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .btn:hover::before {
+                left: 100%;
+            }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: var(--white);
+        }
+
+            .btn-primary:hover {
+                background: var(--gradient-secondary);
+                transform: translateY(-5px) scale(1.05);
+                box-shadow: 0 15px 35px var(--shadow-color);
+                border-color: var(--accent-gold);
+                color: var(--white);
+            }
+
+        .btn-outline-secondary {
+            background: linear-gradient(var(--white), var(--white)) padding-box, var(--gradient-primary) border-box;
+            color: var(--purple);
+            border: 3px solid transparent;
+        }
+
+            .btn-outline-secondary:hover {
+                background: var(--gradient-primary);
+                transform: translateY(-5px);
+                color: var(--white);
+                box-shadow: 0 10px 25px var(--shadow-color);
+            }
+
+        /* Main Container */
+        .main-container {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(157, 78, 221, 0.2);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            animation: fadeIn 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .main-container::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 8px;
+                background: var(--gradient-primary);
+            }
+
+        /* Table Container */
+        .table-container {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.1);
+            border: 2px solid rgba(255, 107, 139, 0.1);
+            margin-top: 30px;
+        }
+
+        /* Table Header */
+        .table-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .table-header h2 {
+                font-size: 24px;
+                font-weight: 600;
+                margin: 0;
+                font-family: 'Playfair Display', serif;
+            }
+
+            .table-header .stats {
+                font-size: 15px;
+                opacity: 0.9;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        /* Table Styling */
+        .table {
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+            .table thead th {
+                background: var(--gradient-light);
+                color: var(--purple);
+                font-weight: 600;
+                padding: 20px 25px;
+                border-bottom: 3px solid rgba(255, 107, 139, 0.1);
+                font-size: 15px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .table tbody tr {
+                transition: all 0.3s ease;
+                border-bottom: 2px solid rgba(255, 107, 139, 0.05);
+            }
+
+                .table tbody tr:hover {
+                    background: var(--gradient-light);
+                    transform: translateX(5px);
+                }
+
+            .table tbody td {
+                padding: 20px 25px;
+                vertical-align: middle;
+                border-bottom: 1px solid rgba(255, 107, 139, 0.05);
+                font-size: 15px;
+                color: var(--text-dark);
+            }
+
+        /* Category ID */
+        .category-id {
+            font-weight: 600;
+            color: var(--purple);
+            background: rgba(157, 78, 221, 0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Category Name */
+        .category-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .category-name i {
+                color: var(--purple);
+                background: rgba(157, 78, 221, 0.1);
+                padding: 10px;
+                border-radius: 10px;
+                font-size: 1.2rem;
+            }
+
+        /* Action Buttons in Table */
+        .action-buttons-sm {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            background: linear-gradient(var(--white), var(--white)) padding-box, #ffd166 border-box;
+            color: #ff9e00;
+            border-color: #ffd166;
+        }
+
+            .btn-edit:hover {
+                background: #ffd166;
+                color: var(--text-dark);
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(255, 209, 102, 0.3);
+            }
+
+        .btn-delete {
+            background: linear-gradient(var(--white), var(--white)) padding-box, #ff6b8b border-box;
+            color: #ff6b8b;
+            border-color: #ff6b8b;
+        }
+
+            .btn-delete:hover {
+                background: #ff6b8b;
+                color: var(--white);
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(255, 107, 139, 0.3);
+            }
+
+        .btn-sm i {
+            font-size: 14px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-light);
+        }
+
+            .empty-state i {
+                font-size: 4rem;
+                color: var(--purple);
+                opacity: 0.3;
+                margin-bottom: 20px;
+            }
+
+            .empty-state h3 {
+                font-size: 24px;
+                color: var(--text-dark);
+                margin-bottom: 15px;
+                font-family: 'Playfair Display', serif;
+            }
+
+            .empty-state p {
+                font-size: 16px;
+                margin-bottom: 30px;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+        /* Search and Filter */
+        .search-filter {
+            background: var(--gradient-light);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 107, 139, 0.1);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+            .search-box i {
+                position: absolute;
+                left: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--purple);
+                font-size: 1.2rem;
+            }
+
+            .search-box input {
+                width: 100%;
+                padding: 15px 20px 15px 50px;
+                border: 3px solid rgba(255, 107, 139, 0.2);
+                border-radius: 15px;
+                font-size: 15px;
+                background: var(--white);
+                transition: all 0.3s ease;
+            }
+
+                .search-box input:focus {
+                    border-color: var(--pink);
+                    box-shadow: 0 0 0 4px rgba(255, 107, 139, 0.1);
+                    outline: none;
+                }
+
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .nav-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 25px 20px;
+            }
+
+            .action-buttons {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .main-container {
+                padding: 25px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .table thead {
+                display: none;
+            }
+
+            .table tbody tr {
+                display: block;
+                margin-bottom: 25px;
+                background: var(--gradient-light);
+                border-radius: 15px;
+                padding: 20px;
+                border: 2px solid rgba(255, 107, 139, 0.1);
+            }
+
+            .table tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 0;
+                border-bottom: 1px solid rgba(255, 107, 139, 0.1);
+            }
+
+                .table tbody td::before {
+                    content: attr(data-label);
+                    font-weight: 600;
+                    color: var(--purple);
+                    font-size: 14px;
+                    text-transform: uppercase;
+                    margin-right: 15px;
+                }
+
+            .action-buttons-sm {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .category-name {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .header-title h1 {
+                font-size: 22px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .btn-sm {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gradient-light);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--gradient-secondary);
+            }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="container-fluid">
+        <div class="nav-header">
+            <div class="header-title">
+                <i class="fas fa-tags"></i>
+                <h1>Category List</h1>
+            </div>
+            <div class="action-buttons">
+                <a href="/Admin/Dashboard" class="btn btn-outline-secondary">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="/Admin/AddCategory" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Add New Category
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search categories by name..." />
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="table-container">
+                <!-- Table Header -->
+                <div class="table-header">
+                    <h2>All Categories (@Model.Count())</h2>
+                    <div class="stats">
+                        <i class="fas fa-layer-group"></i> Total Categories: @Model.Count()
+                    </div>
+                </div>
+
+                <!-- Categories Table -->
+                @if (Model == null || !Model.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-tags"></i>
+                        <h3>No Categories Found</h3>
+                        <p>There are no categories in your system. Start by adding your first category.</p>
+                        <a href="/Admin/AddCategory" class="btn btn-primary">
+                            <i class="fas fa-plus-circle"></i> Add First Category
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Category Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var cat in Model)
+                                {
+                                    <tr>
+                                        <td data-label="ID">
+                                            <span class="category-id">#@cat.category_id</span>
+                                        </td>
+                                        <td data-label="Category Name">
+                                            <div class="category-name">
+                                                <i class="fas fa-tag"></i>
+                                                <span>@cat.category_name</span>
+                                            </div>
+                                        </td>
+                                        <td data-label="Actions">
+                                            <div class="action-buttons-sm">
+                                                <a href="/Admin/EditCategory/@cat.category_id" class="btn-sm btn-edit">
+                                                    <i class="fas fa-edit"></i> Edit
+                                                </a>
+                                                <a href="/Admin/DeleteCategory/@cat.category_id"
+                                                   class="btn-sm btn-delete"
+                                                   onclick="return confirmDelete('@cat.category_name')">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            <!-- Summary Footer -->
+            @if (Model != null && Model.Any())
+            {
+                <div class="mt-4 text-center">
+                    <p class="text-muted">
+                        <i class="fas fa-info-circle"></i> Showing @Model.Count() categories in your system
+                    </p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Search functionality
+            $('#searchInput').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                $('tbody tr').filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+
+            // Delete confirmation
+            function confirmDelete(categoryName) {
+                return confirm(`Are you sure you want to delete "${categoryName}"?\n\nThis will remove the category from the system.`);
+            }
+
+            // Add hover effect to table rows
+            $('tbody tr').hover(
+                function() {
+                    $(this).css('cursor', 'pointer');
+                    $(this).find('.category-name i').css({
+                        'transform': 'scale(1.1)',
+                        'color': 'var(--accent-gold)'
+                    });
+                },
+                function() {
+                    $(this).css('cursor', 'default');
+                    $(this).find('.category-name i').css({
+                        'transform': 'scale(1)',
+                        'color': 'var(--purple)'
+                    });
+                }
+            );
+
+            // Ripple effect for buttons
+            $('.btn').click(function(e) {
+                var rect = this.getBoundingClientRect();
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+
+                var ripple = document.createElement('span');
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+
+            // Add ripple effect CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                .ripple {
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.6);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    pointer-events: none;
+                }
+
+                @@keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+
+                .btn, .btn-sm {
+                    position: relative;
+                    overflow: hidden;
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Responsive table labels for mobile
+            function setTableLabels() {
+                if ($(window).width() <= 768) {
+                    $('tbody td').each(function() {
+                        var header = $(this).closest('tr').find('th').eq($(this).index()).text();
+                        $(this).attr('data-label', header);
+                    });
+                } else {
+                    $('tbody td').removeAttr('data-label');
+                }
+            }
+
+            // Call on load and resize
+            setTableLabels();
+            $(window).resize(setTableLabels);
+
+            // Auto-focus search on page load
+            setTimeout(function() {
+                $('#searchInput').focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

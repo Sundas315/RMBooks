@@ -1,0 +1,854 @@
+﻿@model RMBooks.Models.Book
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Book - RMBookStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles - PINK-PURPLE THEME */
+        :root {
+            --pink: #ff6b8b;
+            --light-pink: #ff8fab;
+            --purple: #9d4edd;
+            --dark-purple: #7b2cbf;
+            --light-purple: #c77dff;
+            --gradient-primary: linear-gradient(135deg, #ff6b8b 0%, #9d4edd 100%);
+            --gradient-secondary: linear-gradient(135deg, #ff8fab 0%, #c77dff 100%);
+            --gradient-light: linear-gradient(135deg, #ffe5ec 0%, #f8f2ff 100%);
+            --gradient-dark: linear-gradient(135deg, #7b2cbf 0%, #4a1d66 100%);
+            --accent-gold: #ffd166;
+            --shadow-color: rgba(157, 78, 221, 0.2);
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+            /* Animated Gradient Background */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(45deg, rgba(255, 107, 139, 0.03) 0%, rgba(157, 78, 221, 0.03) 50%, rgba(199, 125, 255, 0.03) 100%);
+                z-index: -2;
+                animation: gradientShift 15s ease infinite;
+                background-size: 400% 400%;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.1), transparent );
+                animation: shimmer 3s infinite;
+                z-index: -1;
+            }
+
+        @@keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @@keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(157, 78, 221, 0.5);
+            }
+        }
+
+        /* Navigation Header */
+        .nav-header {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 35px rgba(157, 78, 221, 0.15);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+        }
+
+            .nav-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: var(--gradient-primary);
+                border-radius: 20px 20px 0 0;
+            }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .header-title h1 {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin: 0;
+                font-family: 'Playfair Display', serif;
+                background: var(--gradient-primary);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .header-title i {
+                font-size: 2rem;
+                color: var(--purple);
+                background: var(--gradient-light);
+                padding: 15px;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(157, 78, 221, 0.2);
+            }
+
+        /* Back Button */
+        .back-to-dashboard {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .back-to-dashboard::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .back-to-dashboard:hover::before {
+                left: 100%;
+            }
+
+            .back-to-dashboard:hover {
+                background: var(--gradient-secondary);
+                transform: translateY(-5px);
+                color: var(--white);
+                text-decoration: none;
+                box-shadow: 0 12px 35px rgba(255, 107, 139, 0.4);
+                border-color: var(--accent-gold);
+            }
+
+        /* Main Form Container */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(157, 78, 221, 0.2);
+            border: 3px solid rgba(255, 107, 139, 0.1);
+            animation: fadeIn 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .form-container::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 8px;
+                background: var(--gradient-primary);
+            }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+            .form-header h2 {
+                font-size: 32px;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin-bottom: 15px;
+                font-family: 'Playfair Display', serif;
+                background: var(--gradient-primary);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .form-header p {
+                color: var(--text-light);
+                font-size: 16px;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 15px;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--pink);
+        }
+
+        .form-control, .form-select {
+            border: 3px solid rgba(255, 107, 139, 0.2);
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: var(--gradient-light);
+            color: var(--text-dark);
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: var(--pink);
+                box-shadow: 0 0 0 4px rgba(255, 107, 139, 0.15);
+                transform: translateY(-2px);
+                background: var(--white);
+            }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* File Input Customization */
+        .file-input-container {
+            position: relative;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 20px;
+            border: 3px dashed rgba(157, 78, 221, 0.3);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--gradient-light);
+        }
+
+            .file-input-label:hover {
+                border-color: var(--purple);
+                background: var(--white);
+                transform: translateY(-3px);
+            }
+
+            .file-input-label i {
+                font-size: 2.5rem;
+                color: var(--purple);
+                margin-bottom: 15px;
+                display: block;
+            }
+
+            .file-input-label span {
+                color: var(--text-light);
+                font-size: 15px;
+            }
+
+        input[type="file"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .file-preview {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+            .file-preview img {
+                max-width: 200px;
+                max-height: 200px;
+                border-radius: 15px;
+                border: 3px solid rgba(255, 107, 139, 0.2);
+                box-shadow: 0 5px 15px rgba(157, 78, 221, 0.2);
+            }
+
+        /* Alerts */
+        .alert {
+            border-radius: 15px;
+            padding: 20px;
+            border: none;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #ffe5ec, #f8f2ff);
+            border-left: 5px solid var(--pink);
+            color: #dc3545;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #e2f0e8);
+            border-left: 5px solid #28a745;
+            color: #155724;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 107, 139, 0.1);
+        }
+
+        .left-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .btn:hover::before {
+                left: 100%;
+            }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: var(--white);
+        }
+
+            .btn-primary:hover {
+                background: var(--gradient-secondary);
+                transform: translateY(-5px) scale(1.05);
+                box-shadow: 0 15px 35px var(--shadow-color);
+                border-color: var(--accent-gold);
+                color: var(--white);
+            }
+
+        .btn-outline-secondary {
+            background: linear-gradient(var(--white), var(--white)) padding-box, var(--gradient-primary) border-box;
+            color: var(--purple);
+            border: 3px solid transparent;
+        }
+
+            .btn-outline-secondary:hover {
+                background: var(--gradient-primary);
+                transform: translateY(-5px);
+                color: var(--white);
+                box-shadow: 0 10px 25px var(--shadow-color);
+            }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-color: #dee2e6;
+            color: #6c757d;
+        }
+
+            .btn-reset:hover {
+                background: #e9ecef;
+                transform: translateY(-5px);
+                color: #495057;
+                border-color: #ced4da;
+            }
+
+        /* Form Hints */
+        .form-text {
+            color: var(--text-light);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* Validation Error Styling */
+        .text-danger {
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 500;
+            color: #dc3545;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .text-danger i {
+                font-size: 14px;
+            }
+
+        .form-control.is-invalid, .form-select.is-invalid {
+            border-color: #dc3545;
+            background-image: none;
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 768px) {
+            .nav-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 25px 20px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .left-buttons {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .right-buttons {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .form-header h2 {
+                font-size: 26px;
+            }
+
+            .header-title h1 {
+                font-size: 22px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gradient-light);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--gradient-secondary);
+            }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <div class="container-fluid">
+        <div class="nav-header">
+            <div class="header-title">
+                <i class="fas fa-book-medical"></i>
+                <h1>Add New Book</h1>
+            </div>
+            <a href="/Admin/Dashboard" class="back-to-dashboard">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+
+        <!-- Main Form Container -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Create New Book Entry</h2>
+                <p>Fill in the details below to add a new book to your collection. All fields marked with * are required.</p>
+            </div>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <div class="d-flex align-items-center gap-3">
+                        
+                        <div>
+                            <strong>Error!</strong> @TempData["Error"]
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <div class="d-flex align-items-center gap-3">
+                       
+                        <div>
+                            <strong>Success!</strong> @TempData["Success"]
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="AddBook" method="post" enctype="multipart/form-data" id="addBookForm">
+                @Html.AntiForgeryToken()
+
+                <!-- Book Name -->
+                <div class="form-group">
+                    <label class="required">Book Name</label>
+                    <input asp-for="book_name" class="form-control" placeholder="Enter book name" />
+                    <span class="text-danger" asp-validation-for="book_name">
+                        
+                    </span>
+                </div>
+
+                <!-- Price and Category -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="required">Book Price ($)</label>
+                            <input asp-for="book_price" class="form-control" placeholder="e.g., 29.99" />
+                            <span class="text-danger" asp-validation-for="book_price">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="required">Category</label>
+                            <select asp-for="cat_id" class="form-select">
+                                <option value="">Select Category</option>
+                                @if (ViewBag.Categories != null)
+                                {
+                                    foreach (var c in ViewBag.Categories)
+                                    {
+                                        <option value="@c.category_id">@c.category_name</option>
+                                    }
+                                }
+                            </select>
+                            <span class="text-danger" asp-validation-for="cat_id">
+                                
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label class="required">Description</label>
+                    <textarea asp-for="book_description" class="form-control" rows="4" placeholder="Enter detailed book description..."></textarea>
+                    <span class="text-danger" asp-validation-for="book_description">
+                        
+                    </span>
+                </div>
+
+                <!-- Book Image -->
+                <div class="form-group">
+                    <label class="required">Book Image</label>
+                    <div class="file-input-container">
+                        <label class="file-input-label" id="fileInputLabel">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click to upload book image or drag and drop</span>
+                            <br>
+                            <small class="form-text">Supported formats: JPG, PNG, JPEG, GIF. Max size: 5MB</small>
+                        </label>
+                        <input type="file" name="bookImage" class="form-control" accept="image/*" id="bookImageInput" />
+                    </div>
+                    <div class="file-preview" id="filePreview"></div>
+                    <span class="text-danger">@Html.ValidationMessage("bookImage")</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <div class="left-buttons">
+                        
+                        <a href="/Admin/BookList" class="btn btn-outline-secondary">
+                            <i class="fas fa-book-open"></i> Book List
+                        </a>
+                    </div>
+                    <div class="right-buttons">
+                        <button type="reset" class="btn btn-reset">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus-circle"></i> Add Book
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Auto-dismiss alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').alert('close');
+            }, 5000);
+
+            // File input preview
+            $('#bookImageInput').change(function() {
+                var file = this.files[0];
+                if (file) {
+                    var fileSize = file.size / 1024 / 1024; // in MB
+                    if (fileSize > 5) {
+                        alert('File size must be less than 5MB');
+                        $(this).val('');
+                        $('#filePreview').empty();
+                        return;
+                    }
+
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        $('#filePreview').html(
+                            '<img src="' + e.target.result + '" alt="Preview" class="img-fluid">' +
+                            '<p class="mt-2">' + file.name + ' (' + (fileSize * 1024).toFixed(2) + ' KB)</p>'
+                        );
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    $('#filePreview').empty();
+                }
+            });
+
+            // Click file input label to trigger file input
+            $('#fileInputLabel').click(function() {
+                $('#bookImageInput').click();
+            });
+
+            // Drag and drop functionality
+            $('#fileInputLabel').on('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).css({
+                    'border-color': 'var(--purple)',
+                    'background': 'var(--white)'
+                });
+            });
+
+            $('#fileInputLabel').on('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).css({
+                    'border-color': 'rgba(157, 78, 221, 0.3)',
+                    'background': 'var(--gradient-light)'
+                });
+            });
+
+            $('#fileInputLabel').on('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).css({
+                    'border-color': 'rgba(157, 78, 221, 0.3)',
+                    'background': 'var(--gradient-light)'
+                });
+
+                var files = e.originalEvent.dataTransfer.files;
+                $('#bookImageInput')[0].files = files;
+                $('#bookImageInput').trigger('change');
+            });
+
+            // Price format validation
+            $('#book_price').on('blur', function() {
+                var value = $(this).val();
+                if (value && !/^\d+(\.\d{1,2})?$/.test(value)) {
+                    $(this).addClass('is-invalid');
+                    $(this).next('.text-danger').html('<i class="fas fa-exclamation-circle"></i> Please enter a valid price (e.g., 29.99)');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // Form submission confirmation
+            $('#addBookForm').submit(function() {
+                var fileInput = $('#bookImageInput')[0];
+                if (fileInput.files.length === 0) {
+                    if (!confirm('No image selected. Are you sure you want to continue without an image?')) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+
+            // Ripple effect for buttons
+            $('.btn').click(function(e) {
+                var rect = this.getBoundingClientRect();
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+
+                var ripple = document.createElement('span');
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+
+            // Add ripple effect CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                .ripple {
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.6);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    pointer-events: none;
+                }
+
+                @@keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Form validation styling
+            $('.form-control, .form-select').on('input change', function() {
+                if ($(this).val().trim() !== '') {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

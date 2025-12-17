@@ -1,0 +1,67 @@
+@model RMBooks.Models.Book
+
+@{
+    Layout = null;
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body { background-color: #f9f7fd; font-family: 'Arial', sans-serif; }
+    .form-container { max-width: 600px; margin: 50px auto; padding: 30px; border-radius: 15px; background: #fff; box-shadow: 0 8px 20px rgba(142, 68, 173, 0.2); border: 2px solid #8e44ad; }
+    h2 { color: #8e44ad; font-weight: bold; margin-bottom: 25px; text-align: center; }
+    label { font-weight: 600; color: #333; margin-top: 10px; }
+    .form-control { border-radius: 10px; border: 1.5px solid #8e44ad; margin-bottom: 15px; padding: 10px; }
+    .btn-primary { background-color: #8e44ad; border-color: #8e44ad; width: 100%; }
+    .current-img { max-width: 150px; margin-bottom: 10px; }
+</style>
+
+<div class="form-container">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <form method="post" enctype="multipart/form-data" asp-action="EditBook">
+
+        <h2>Edit Book</h2>
+
+        <input type="hidden" asp-for="book_id" />
+
+        <label>Book Name</label>
+        <input asp-for="book_name" class="form-control" />
+        <span class="text-danger" asp-validation-for="book_name"></span>
+
+        <label>Book Price</label>
+        <input asp-for="book_price" class="form-control" />
+        <span class="text-danger" asp-validation-for="book_price"></span>
+
+        <label>Description</label>
+        <textarea asp-for="book_description" class="form-control" rows="4"></textarea>
+        <span class="text-danger" asp-validation-for="book_description"></span>
+
+        <label>Category</label>
+        <select asp-for="cat_id" class="form-control">
+            <option value="">Select Category</option>
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.category_id" selected="@(Model != null && Model.cat_id == c.category_id ? "selected" : null)">@c.category_name</option>
+            }
+        </select>
+        <span class="text-danger" asp-validation-for="cat_id"></span>
+
+        <label>Current Image</label>
+        @if (!string.IsNullOrEmpty(Model?.book_image))
+        {
+            <div>
+                <img src="~/images/@Model.book_image" alt="Current" class="current-img" />
+            </div>
+        }
+
+        <label>Change Image</label>
+        <input type="file" name="bookImage" class="form-control" />
+
+        <button type="submit" class="btn btn-primary mt-3">Update Book</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
